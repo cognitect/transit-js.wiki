@@ -1,6 +1,6 @@
 ### What JavaScript environments does transit-js support?
 
-transit-js supports any ECMAScript-262 Edition 3 or later implementation provided it supplies a JSON module with `parse` and `stringify` methods. With shims like [JSON3](http://bestiejs.github.io/json3/) transit-js support covers most web browsers released in the last 14 years. transit-js also works just fine in environments like Rhino and Nashorn on the JDK. If you encounter issues in a ESCMAScript-262 Edition 3 compliant implementation please open an issue.
+transit-js supports any ECMAScript-262 Edition 3 or later implementation provided it supplies a JSON module with `parse` and `stringify` methods. With shims like [JSON3](http://bestiejs.github.io/json3/) transit-js support covers most web browsers released in the last 14 years. transit-js also works just fine in environments like Rhino and Nashorn on the JDK. If you encounter issues in a ECMAScript-262 Edition 3 compliant implementation please open an issue.
 
 ### Why return ES6 compliant Maps instead of plain JavaScript Objects?
 
