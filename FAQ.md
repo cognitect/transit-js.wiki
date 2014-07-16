@@ -8,7 +8,7 @@ Many popular programming languages can represent richer forms of data than JSON 
 
 ### Why not use an existing ES6 Map/Set shim?
 
-Existing shims perform poorly for lookup, update, and iteration. For many operations transit maps and sets are more than an order of magnitude faster than the alternaives. In many cases transit maps and sets approach the performance of pending native implementations. In addition the lookup semantics of transit maps and sets are based on values not reference which subsumes the proposed specifications and greatly generalizes their applicability.
+Existing shims perform poorly for lookup, update, and iteration. For many operations transit maps and sets are more than an order of magnitude faster than the alternaives. In some cases transit maps and sets approach or surpass the performance of pending native implementations. In addition the lookup semantics of transit maps and sets are based on values not reference which subsumes the proposed specifications and greatly generalizes their applicability.
 
 ### Why [Google Closure Compiler](http://github.com/google/closure-compiler) instead of [Uglify](https://github.com/mishoo/UglifyJS2) for code compression?
 
