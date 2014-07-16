@@ -12,4 +12,4 @@ Existing shims perform poorly for lookup, update, and iteration. For many operat
 
 ### Why [Google Closure Compiler](http://github.com/google/closure-compiler) instead of [Uglify](https://github.com/mishoo/UglifyJS2) for code compression?
 
-Code written for the Google Closure Compiler benefits from far more aggressive compression than is currently possible with Uglify. transit-js is currently 8.9k gzipped, using Uglify to compress the final source doubles the payload.
+Code written for the Google Closure Compiler benefits from far more aggressive compression than is currently possible with Uglify. transit-js is currently 8.9k gzipped, using Uglify to compress the final source almost doubles the payload.
