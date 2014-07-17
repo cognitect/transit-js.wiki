@@ -1,15 +1,50 @@
-### What JavaScript environments does transit-js support?
+### Which JavaScript environments does transit-js support?
 
-transit-js supports any ECMAScript-262 Edition 3 or later implementation provided it supplies a JSON module with `parse` and `stringify` methods. With shims like [JSON3](http://bestiejs.github.io/json3/) transit-js supports most web browsers released in the last 14 years. transit-js also works just fine in environments like Rhino and Nashorn on the JDK. If you encounter issues in a ECMAScript-262 Edition 3 compliant implementation please open an issue.
+transit-js supports any ECMAScript-262 Edition 3 or later
+implementation provided it supplies a JSON module with `parse` and
+`stringify` methods. With shims like
+[JSON3](http://bestiejs.github.io/json3/) transit-js supports most web
+browsers released in the last 14 years. transit-js also works just
+fine in environments like Rhino and Nashorn on the JDK. If you
+encounter issues in a ECMAScript-262 Edition 3 compliant
+implementation please open an issue.
 
-### Why return ES6 compliant Maps instead of plain JavaScript Objects?
+### What kinds of values does transit-js return on `read`?
 
-Many popular programming languages can represent richer forms of data than JSON can encode. This forces client and server applications to develop ad-hoc practices in order to coordinate on even basic common scalar values like 64bit integers and dates. 64bit integers are common as ids and transit-js can naturally treat them as map keys. The story is quite similar for dates.  User-level extensibility of Transit read and write operations combined with Transit specification level support for maps with non-scalar keys means users can reliably index values in the most natural way for the domain at hand.
+Where possible transit-js returns plain JavaScript values. transit-js
+also returns a variety of custom value types such as arbitrary
+precision numbers, URIs, and UUIDs - refer to [this
+table](https://github.com/cognitect/transit-js#default-type-mapping)
+for a full listing. In the case of map-like values, transit-js returns
+ES6 compliant Maps.
 
-### Why not use an existing ES6 Map/Set shim?
+Many popular programming languages that need to communicate with
+JavaScript can represent richer forms of data than JSON can encode as
+JavaScript objects only support strings as keys. By returning a richer
+collection type clients and servers coordinate without ad-hoc
+application specific code. User-level extensibility of Transit read
+and write operations combined with Transit specification level support
+for maps with non-scalar keys means users can reliably index values in
+the most natural way for the domain at hand.
 
-Existing shims perform poorly for lookup, update, and iteration. For many operations transit-js maps and sets are more than an order of magnitude faster than the alternaives. In some cases transit-js maps and sets approach or surpass the performance of pending native implementations. In addition the lookup semantics of transit-js maps and sets are based on value not reference which subsumes the proposed specifications and greatly generalizes their applicability.
+### What are the performance characteristic of transit-js maps and sets?
 
-### Why [Google Closure Compiler](http://github.com/google/closure-compiler) instead of [Uglify](https://github.com/mishoo/UglifyJS2) for code compression?
+Existing ES6 Map and Set shims perform poorly for lookup, update, and
+iteration. For many operations transit-js maps and sets are more than
+an order of magnitude faster than the alternatives. In some cases
+transit-js maps and sets approach or surpass the performance of
+pending native implementations. In addition the lookup semantics of
+transit-js maps and sets are based on value not reference which
+subsumes the proposed specifications and greatly generalizes their
+applicability.
 
-Code written for the Google Closure Compiler benefits from far more aggressive compression than is currently possible with Uglify. The production version of transit-js is currently 8.9K gzipped, using Uglify to compress the final source almost doubles the payload.
+### How large is transit-js?
+
+transit-js uses the [Google Closure
+Compiler](http://developers.google.com/closure/compiler/) to generate
+the final production source. Code written for the Google Closure
+Compiler benefits from far more aggressive compression than is
+currently possible with alternative such as
+[Uglify](https://github.com/mishoo/UglifyJS2). The production version
+of transit-js is currently 8.9K gzipped, using Uglify to compress the
+final source almost doubles the payload.
