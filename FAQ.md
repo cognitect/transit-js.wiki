@@ -6,9 +6,12 @@ or later implementation provided it supplies a [JSON](http://json.org)
 module with `parse` and `stringify` methods. With shims like
 [JSON3](http://bestiejs.github.io/json3/) transit-js supports most web
 browsers released in the last 14 years. transit-js also works just
-fine in environments like Rhino and Nashorn on the JDK. If you
-encounter issues in a ECMAScript-262 Edition 3 compliant
-implementation please open an issue.
+fine in environments like
+[Rhino](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino)
+and [Nashorn](https://blogs.oracle.com/nashorn/) on the
+[JDK](http://openjdk.java.net). If you encounter issues in a
+ECMAScript-262 Edition 3 compliant implementation please open an
+issue.
 
 ### What kinds of values does transit-js return on `read`?
 
