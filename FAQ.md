@@ -53,7 +53,7 @@ transit-js uses the [Google Closure
 Compiler](http://developers.google.com/closure/compiler/) to generate
 the final production source. Code written for the Google Closure
 Compiler benefits from far more aggressive compression than is
-currently possible with alternative such as
+currently possible with alternatives such as
 [Uglify](https://github.com/mishoo/UglifyJS2). The production version
 of transit-js is currently 8.9K gzipped, using a tool like Uglify to
 compress the final source almost doubles the payload.
