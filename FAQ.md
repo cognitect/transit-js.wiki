@@ -1,8 +1,9 @@
 ### Which JavaScript environments does transit-js support?
 
-transit-js supports any ECMAScript-262 Edition 3 or later
-implementation provided it supplies a JSON module with `parse` and
-`stringify` methods. With shims like
+transit-js supports any [ECMAScript-262 Edition
+3](http://www.ecma-international.org/publications/files/ECMA-ST-ARCH/ECMA-262,%203rd%20edition,%20December%201999.pdf)
+or later implementation provided it supplies a [JSON](http://json.org)
+module with `parse` and `stringify` methods. With shims like
 [JSON3](http://bestiejs.github.io/json3/) transit-js supports most web
 browsers released in the last 14 years. transit-js also works just
 fine in environments like Rhino and Nashorn on the JDK. If you
