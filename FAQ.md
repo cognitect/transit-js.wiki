@@ -36,7 +36,7 @@ be marshalled without ad-hoc application logic and they may be used to
 index values in JavaScript in the same way they are in server side
 application code.
 
-### What are the performance characteristic of transit-js maps and sets?
+### What are the performance characteristics of transit-js maps and sets?
 
 Existing ES6 Map and Set shims perform poorly for lookup, update, and
 iteration. For many operations transit-js maps and sets are more than
