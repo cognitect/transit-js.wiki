@@ -25,14 +25,16 @@ table](https://github.com/cognitect/transit-js#default-type-mapping)
 for a full listing. In the case of map-like values, transit-js returns
 ES6 compliant Maps.
 
-Many popular programming languages that need to communicate with
-JavaScript can represent richer forms of data than JSON can encode as
-JavaScript objects only support strings as keys. By returning a richer
-collection type clients and servers coordinate without ad-hoc
-application specific code. User-level extensibility of Transit read
-and write operations combined with Transit specification level support
-for maps with non-scalar keys means users can reliably index values in
-the most natural way for the domain at hand.
+Many popular server side programming languages that need to
+communicate with JavaScript can represent richer forms of data than
+JSON can encode. By returning richer values type clients and servers
+can coordinate without ad-hoc application code. For example, 64bit
+integer ids are quite common in server applications yet many of these
+ids cannot be represented in JavaScript as the language only supports
+integer values between -2^53 and 2^53. With Transit these values may
+be marshalled without ad-hoc application logic and they may be used to
+index values in JavaScript in the same way they are in server side
+application code.
 
 ### What are the performance characteristic of transit-js maps and sets?
 
@@ -45,7 +47,7 @@ transit-js maps and sets are based on value not reference which
 subsumes the proposed specifications and greatly generalizes their
 applicability.
 
-### How large is transit-js?
+### How large of a JavaScript dependency is transit-js?
 
 transit-js uses the [Google Closure
 Compiler](http://developers.google.com/closure/compiler/) to generate
@@ -53,5 +55,5 @@ the final production source. Code written for the Google Closure
 Compiler benefits from far more aggressive compression than is
 currently possible with alternative such as
 [Uglify](https://github.com/mishoo/UglifyJS2). The production version
-of transit-js is currently 8.9K gzipped, using Uglify to compress the
-final source almost doubles the payload.
+of transit-js is currently 8.9K gzipped, using a tool like Uglify to
+compress the final source almost doubles the payload.
