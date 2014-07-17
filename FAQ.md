@@ -27,7 +27,7 @@ ES6 compliant Maps.
 
 Many popular server side programming languages that need to
 communicate with JavaScript can represent richer forms of data than
-JSON can encode. By returning richer values type clients and servers
+JSON can encode. By returning richer values clients and servers
 can coordinate without ad-hoc application code. For example, 64bit
 integer ids are quite common in server applications yet many of these
 ids cannot be represented in JavaScript as the language only supports
