@@ -28,7 +28,7 @@ ES6 compliant Maps.
 Many popular server side programming languages that need to
 communicate with JavaScript can represent richer forms of data than
 JSON can encode. By returning richer values clients and servers
-can coordinate without ad-hoc application code. For example, 64bit
+can coordinate without ad-hoc application code. For example, 64 bit
 integer ids are quite common in server applications yet many of these
 ids cannot be represented in JavaScript as the language only supports
 integer values between -2^53 and 2^53. With Transit these values may
