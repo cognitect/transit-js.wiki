@@ -44,8 +44,7 @@ an order of magnitude faster than the alternatives. In some cases
 transit-js maps and sets approach or surpass the performance of
 pending native implementations. In addition the lookup semantics of
 transit-js maps and sets are based on value not reference which
-subsumes the proposed specifications and greatly generalizes their
-applicability.
+greatly generalizes their applicability.
 
 ### How large of a JavaScript dependency is transit-js?
 
