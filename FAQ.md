@@ -23,7 +23,7 @@ also returns a variety of custom value types such as arbitrary
 precision numbers, URIs, and UUIDs - refer to [this
 table](https://github.com/cognitect/transit-js#default-type-mapping)
 for a full listing. In the case of map-like values, transit-js returns
-ES6 compliant Maps.
+hash maps that largely follow the proposed ES6 Map type.
 
 Many popular server side programming languages that need to
 communicate with JavaScript can represent richer forms of data than
