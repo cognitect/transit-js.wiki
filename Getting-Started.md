@@ -39,4 +39,26 @@ Writers only have a single method, `write`:
 writer.write([1,2,3]);
 ```
 
-This will return a `"[1,2,3]"` as expected.
+This will return a `'[1,2,3]'` as expected.
+
+Compare to writing map-like values:
+
+```js
+writer.write({foo:"bar"});
+```
+
+This will return `'["^ ","foo","bar"]'`. Maps get written out as array
+as this form is more efficient for decoding. For debugging purposes
+it's useful to construct a verbose writer:
+
+```js
+var vwriter = transit.writer("json-verbose");
+```
+
+And now the reuslt of writing map-like values is easier to read:
+
+```js
+vwriter.write({foo:"bar"});
+```
+
+This will return `'{"foo":"bar"}'`.
