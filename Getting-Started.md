@@ -90,8 +90,8 @@ var aRect = new Rect(new Point(0, 0), new Size(150,150));
 ```
 
 In order to write out `aRect` we need write handlers for all
-of the types involved. First lets write a write handler
-for Rect:
+of the types involved. First let's write a handler
+for `Point`:
 
 ```js
 var PointHandler = transit.makeWriteHandler({
@@ -102,17 +102,18 @@ var PointHandler = transit.makeWriteHandler({
 ```
 
 Write handlers are constructed with `transit.makeWriteHandler`. Custom
-types always become tagged values on the wire and the methods specify
-how your instance will become a proper Transit tagged value. Write
-handlers must supply at least three methods: `tag`, `rep`, and
-`stringRep`.
+types always become tagged values on the wire and the handler methods
+specify how your instance will become a proper Transit tagged
+value. Write handlers must supply at least three methods: `tag`,
+`rep`, and `stringRep`.
 
 `tag` should be a function that will take the instance and return a
-string based tag. You can of course use the instance to write out
-different tags if you like but we're going to keep it simple here.
+string based tag. You can of course use the instance argument `v` to
+write out different tags if you like but we're going to keep it simple
+here.
 
 `rep` is the representation to use for the tagged value. In this
-case we simply return an array contaiing the `x` and `y`
+case we simply return an array containing the `x` and `y`
 properties. `x` and `y` will be numbers which are a ground type so
 there's nothing more for us to do.
 
