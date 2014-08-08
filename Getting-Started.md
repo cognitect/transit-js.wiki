@@ -54,10 +54,68 @@ it's useful to construct a verbose writer:
 var vwriter = transit.writer("json-verbose");
 ```
 
-And now the reuslt of writing map-like values is easier to read:
+And now the result of writing map-like values is easier to read:
 
 ```js
 vwriter.write({foo:"bar"});
 ```
 
 This will return `'{"foo":"bar"}'`.
+
+### Writing Custom Values
+
+Being able to easily write out graphs of JavaScript objects is one the
+big benefits of Transit. Transit will recursively encode and ground
+values need no special treatment.
+
+To demonstrate this lets define some simple geometry primitives:
+
+```js
+var Rect = function(origin, size) {
+  this.origin = origin;
+  this.size = size;
+};
+
+var Point = function(x, y) {
+  this.x = x;
+  this.y = y;
+};
+
+var Size = function(width, height) {
+  this.width = width;
+  this.height = height;
+};
+
+var aRect = new Rect(new Point(0, 0), new Size(150,150));
+```
+
+In order to write out `aRect` we need write handlers for all
+of the types involved. First lets write a write handler
+for Rect:
+
+```js
+var PointHandler = transit.makeWriteHandler({
+  tag: function(v) { return "geom/point" },
+  rep: function(v) { return [v.x, v.y]; },
+  stringRep: function(v) { return null; }
+});
+```
+
+Write handlers are constructed with `transit.makeWriteHandler`. Custom
+types always become tagged values on the wire and the methods specify
+how your instance will become a proper Transit tagged value. Write
+handlers must supply at least three methods: `tag`, `rep`, and
+`stringRep`.
+
+`tag` should be a function that will take the instance and return a
+string based tag. You can of course use the instance to write out
+different tags if you like but we're going to keep it simple here.
+
+`rep` is the representation to use for the tagged value. In this
+case we simply return an array contaiing the `x` and `y`
+properties. `x` and `y` will be numbers which are a ground type so
+there's nothing more for us to do.
+
+`stringRep` is for tagged types that have sensible representation as
+JSON object keys which must be strings. For the most part you can omit
+this method but we've left it here for completeness.
