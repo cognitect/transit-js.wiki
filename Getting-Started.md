@@ -95,7 +95,7 @@ for `Point`:
 
 ```js
 var PointHandler = transit.makeWriteHandler({
-  tag: function(v, h) { return "geom/point" },
+  tag: function(v, h) { return "point" },
   rep: function(v, h) { return [v.x, v.y]; },
   stringRep: function(v, h) { return null; }
 });
@@ -128,19 +128,19 @@ We can now write points, for example with a verbose writer:
 vwriter.write(new Point(1.5,2.5));
 ```
 
-This will return `'{"~#geom/point:[1.5,2.5]"}'`.
+This will return `'{"~#point:[1.5,2.5]"}'`.
 
 Let's write the handlers for `Size` and `Rect`:
 
 ```js
 var SizeHandler = transit.makeWriteHandler({
-  tag: function(v, h) { return "geom/size"; },
+  tag: function(v, h) { return "size"; },
   rep: function(v, h) { return [v.width, v.height]; },
   stringRep: function(v, h) { return null; }
 });
 
 var RectHandler = transit.makeWriteHandler({
-  tag: function(v, h) { return "geom/rect"; },
+  tag: function(v, h) { return "rect"; },
   rep: function(v, h) { return [v.origin, v.size]; },
   stringRep: function(v, h) { return null; }
 });
@@ -152,4 +152,7 @@ That's it we can now write out `Rect` instances!
 vwriter.write(aRect);
 ```
 
-This will return `'{"~#geom/react":[{"~#geom/point":[0,0]},{"~#geom/size":[150,150]}]}'`.
+This will return
+`'{"~#rect":[{"~#point":[0,0]},{"~#size":[150,150]}]}'`. As we said
+earlier transit-js will recurse through the value returned by the
+`rep` methods and encode as needed.
