@@ -114,7 +114,7 @@ here.
 
 `rep` is the representation to use for the tagged value. In this
 case we simply return an array containing the `x` and `y`
-properties. `x` and `y` will be numbers which are a ground type so
+properties. These properties are numbers, a ground type, so
 there's nothing more for us to do.
 
 `stringRep` is for tagged types that have sensible representation as
