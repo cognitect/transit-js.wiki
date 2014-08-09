@@ -196,4 +196,35 @@ been instantiated for you.
 
 ### Avoiding duplication
 
+In real applications you may find yourself with many different types
+that share most of their representation (possibly through prototypal
+inheritance). In this case it may be cumbersome to define a large
+set of hanlders. Via `transitTag` you can easily reap the benefits
+of inheritance.
 
+For example you can in your base prototype declare a `transitTag` and
+give it whatever string value you want.
+
+```js
+var BaseClass = function() {};
+BaseClass.prototype.transitTag = "base";
+```
+
+Now when you create you handler you can leverage inheritance:
+
+```js
+var MyWriteHandler = transit.makeWriteHandler({
+  tag: function(v) { return v.tag(); },
+  rep: function(v) { return v.rep(); }
+});
+
+var writer = transit.writer("json", {
+  "handlers": transit.map([
+    "base": MyWriteHandler
+  ])
+});
+```
+
+Instances are now completely in control of the `tag` string and the
+`rep` value - implementation can be shared in whatever way best
+fits your application. 
