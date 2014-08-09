@@ -140,7 +140,7 @@ vwriter.write(new Point(1.5,2.5));
 
 This will return `'{"~#point:[1.5,2.5]"}'`. Notice that we had to
 pass the handlers as a `transit.map`. This is because
-that JavaScript Objects cannot support constructors as keys.
+that JavaScript objects cannot support constructors as keys.
 
 Now let's write the handlers for `Size` and `Rect`:
 
