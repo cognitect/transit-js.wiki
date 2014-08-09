@@ -224,11 +224,11 @@ var MyWriteHandler = transit.makeWriteHandler({
 
 var writer = transit.writer("json", {
   "handlers": transit.map([
-    "base": MyWriteHandler
+    "base", MyWriteHandler
   ])
 });
 ```
 
 Instances are now completely in control of the `tag` string and the
-`rep` value - implementation can be shared in whatever way best
+`rep` value - implementations can be shared in whatever way best
 fits your application. 
