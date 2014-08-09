@@ -39,7 +39,7 @@ Writers only have a single method, `write`:
 writer.write([1,2,3]);
 ```
 
-This will return a `'[1,2,3]'` as expected.
+This will return the string `'[1,2,3]'` as expected.
 
 Compare to writing map-like values:
 
@@ -47,7 +47,7 @@ Compare to writing map-like values:
 writer.write({foo:"bar"});
 ```
 
-This will return `'["^ ","foo","bar"]'`. Maps get written out as arrays
+This will return the string`'["^ ","foo","bar"]'`. Maps get written out as arrays
 as this form is more efficient for decoding. For debugging purposes
 it's useful to construct a verbose writer:
 
@@ -61,13 +61,14 @@ And now the result of writing map-like values is easier to read:
 vwriter.write({foo:"bar"});
 ```
 
-This will return `'{"foo":"bar"}'`.
+This will return the string `'{"foo":"bar"}'`.
 
 ### Writing Custom Values
 
 Being able to easily write out graphs of JavaScript objects is one the
-big benefits of Transit. Transit will recursively encode and ground
-values need no special treatment.
+big benefits of Transit. Transit will recursively encode graphs of
+objects and Transit ground values like integers and dates need no
+special treatment.
 
 To demonstrate this lets define some simple geometry primitives:
 
