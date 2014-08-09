@@ -14,9 +14,10 @@ will construct a reader instance which has only one method, `read`:
 var anArray = reader.read("[1,2,3]");
 ```
 
-In Transit the map encoding returns ES6-like Maps not JavaScript
-objects. The primary difference with ES6 Maps is that lookup is based
-on value not reference:
+Most JSON values will read as you expect but remember that the map
+encoding returns ES6-like Maps not JavaScript objects. The primary
+difference with ES6 Maps is that lookup is based on value not
+reference:
 
 ```js
 var aMap = reader.read('{"foo":"bar"}');
