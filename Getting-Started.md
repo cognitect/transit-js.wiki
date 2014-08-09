@@ -126,8 +126,8 @@ either via a built-in or provided custom handler.
 JSON object keys (strings). For the most part you can omit
 this method but we've left it here for completeness.
 
-We can now write points, for example we can construct the following
-verbose writer:
+Now we can construct the following verbose writer and write `Point`
+instances:
 
 ```js
 var vwriter = transit.writer("json-verbose", {
