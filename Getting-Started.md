@@ -105,8 +105,8 @@ var PointHandler = transit.makeWriteHandler({
 
 Write handlers are constructed with `transit.makeWriteHandler`. Custom
 types always become tagged values on the wire and the handler methods
-specify how your instance will become a proper Transit tagged
-value. Write handlers must supply at least three methods: `tag`,
+specify how your instance will become a Transit tagged
+value. Write handlers must supply at least two of the three methods: `tag`,
 `rep`, and `stringRep`. Each handler method recieve the instance `v` as
 the first argument, and the handle `h` as the second argument.
 
