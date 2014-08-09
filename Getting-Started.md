@@ -158,7 +158,7 @@ var RectHandler = transit.makeWriteHandler({
 });
 ```
 
-That's it we can now write out `Rect` instances!
+That's it, we can write out `Rect` instances!
 
 ```js
 var vwriter = transit.writer("json-verbose", {
