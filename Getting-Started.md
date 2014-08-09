@@ -15,9 +15,10 @@ var anArray = reader.read("[1,2,3]");
 ```
 
 Most JSON values will read as you expect but remember that the map
-encoding returns ES6-like Maps not JavaScript objects. The primary
-difference with ES6 Maps is that lookup is based on value not
-reference:
+encoding returns
+[ES6-like Maps](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+not JavaScript objects. The primary difference with ES6 Maps is that
+lookup is based on value not reference:
 
 ```js
 var aMap = reader.read('{"foo":"bar"}');
