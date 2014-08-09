@@ -120,10 +120,10 @@ case we simply return an array containing the `x` and `y`
 properties. These properties are numbers, a ground type, so
 there's nothing more for us to do. It's important that the result
 of `rep` be something that transit-js already knows how to encode
-either via a built-in or provided custom handler
+either via a built-in or provided custom handler.
 
-`stringRep` is for tagged types that have sensible representation as
-JSON object keys which must be strings. For the most part you can omit
+`stringRep` is for tagged values that have a sensible representation as
+JSON object keys (strings). For the most part you can omit
 this method but we've left it here for completeness.
 
 We can now write points, for example we can construct the following
