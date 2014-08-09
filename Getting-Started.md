@@ -180,7 +180,7 @@ earlier transit-js will recurse through the values returned by the
 
 Now that we can write custom types we will want to be able read them.
 
-```
+```js
 var reader = transit.reader("json", {
   "handlers": {
     "point": function(rep) { return new Point(v[0], v[1]); },
@@ -203,7 +203,7 @@ been instantiated for you.
 In real applications you may find yourself with many different types
 that share most of their representation (possibly through prototypal
 inheritance). In this case it may be cumbersome to define a large
-set of hanlders. Via `transitTag` you can easily reap the benefits
+set of handlers. Via `transitTag` you can easily reap the benefits
 of inheritance.
 
 For example you can in your base prototype declare a `transitTag` and
@@ -214,7 +214,7 @@ var BaseClass = function() {};
 BaseClass.prototype.transitTag = "base";
 ```
 
-Now when you create you handler you can leverage inheritance:
+Now when you create your handler you can leverage inheritance:
 
 ```js
 var MyWriteHandler = transit.makeWriteHandler({
