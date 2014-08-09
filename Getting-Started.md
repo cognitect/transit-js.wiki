@@ -107,7 +107,7 @@ Write handlers are constructed with `transit.makeWriteHandler`. Custom
 types always become tagged values on the wire and the handler methods
 specify how your instance will become a Transit tagged
 value. Write handlers must supply at least the first two of the three methods: `tag`,
-`rep`, and `stringRep`. Each handler method recieve the instance `v` as
+`rep`, and `stringRep`. Each handler method recieves the instance `v` as
 the first argument, and the handler `h` itself as the second argument.
 
 `tag` should be a function that will take the instance and return a
