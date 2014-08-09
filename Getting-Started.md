@@ -166,7 +166,7 @@ var vwriter = transit.writer("json-verbose", {
      Point, PointHandler,
      Size, SizeHandler,
      Rect, RectHandler
-  ]
+  ])
 });
 vwriter.write(aRect);
 ```
