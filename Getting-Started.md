@@ -193,7 +193,8 @@ var reader = transit.reader("json", {
 
 Reading is considerably simpler. When a tagged value is encountered the
 corresponding handler is invoked with the representaiton that was
-written on the wire - in our case we just used arrays.
+written on the wire - in our case we just used arrays (we could
+have used maps).
 
 Notice that the `Rect` handler doesn't need to instantiate `Point` or
 `Size`. Again transit-js is recursive and these will have already
@@ -233,3 +234,7 @@ var writer = transit.writer("json", {
 Instances are now completely in control of the `tag` string and the
 `rep` value - implementations can be shared in whatever way best
 fits your application. 
+
+On the read side because read handlers are generally very simple it's
+easy to dynamically generate the reader `handlers` option.
+
