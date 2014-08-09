@@ -122,15 +122,23 @@ there's nothing more for us to do.
 JSON object keys which must be strings. For the most part you can omit
 this method but we've left it here for completeness.
 
-We can now write points, for example with a verbose writer:
+We can now write points, for example we can construct the following
+verbose writer:
 
 ```js
+var vwriter = transit.writer("json-verbose", {
+  "handlers": transit.map([
+     Point, PointHandler
+  ])
+});
 vwriter.write(new Point(1.5,2.5));
 ```
 
-This will return `'{"~#point:[1.5,2.5]"}'`.
+This will return `'{"~#point:[1.5,2.5]"}'`. Notice that we had to
+pass the handlers as a `transit.map`. This is because
+that JavaScript Objects cannot support constructors as keys.
 
-Let's write the handlers for `Size` and `Rect`:
+Now let's write the handlers for `Size` and `Rect`:
 
 ```js
 var SizeHandler = transit.makeWriteHandler({
@@ -149,10 +157,43 @@ var RectHandler = transit.makeWriteHandler({
 That's it we can now write out `Rect` instances!
 
 ```js
+var vwriter = transit.writer("json-verbose", {
+  "handlers": transit.map([
+     Point, PointHandler,
+     Size, SizeHandler,
+     Rect, RectHandler
+  ]
+});
 vwriter.write(aRect);
 ```
 
 This will return
 `'{"~#rect":[{"~#point":[0,0]},{"~#size":[150,150]}]}'`. As we said
-earlier transit-js will recurse through the value returned by the
+earlier transit-js will recurse through the values returned by the
 `rep` methods and encode as needed.
+
+### Reading Custom Types
+
+Now that we can write custom types we will want to be able read them.
+
+```
+var reader = transit.reader("json", {
+  "handlers": {
+    "point": function(rep) { return new Point(v[0], v[1]); },
+    "size": function(rep) { return new Size(v[0], v[1]); },
+    "rect": function(rep) { return new Rect(v[0], v[1]); }
+  }
+});
+```
+
+Reading is considerably simpler. When a tagged value is encountered the
+corresponding handler is invoked with the representaiton that was
+written on the wire - in our case we just used arrays.
+
+Notice that the `Rect` handler doesn't need to instantiate `Point` or
+`Size`. Again transit-js is recursive and these will have already
+been instantiated for you.
+
+### Avoiding duplication
+
+
