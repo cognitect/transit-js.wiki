@@ -141,7 +141,7 @@ vwriter.write(new Point(1.5,2.5));
 
 This will return `'{"~#point:[1.5,2.5]"}'`. Notice that we had to
 pass the handlers as a `transit.map`. This is because
-that JavaScript objects cannot support constructors as keys.
+JavaScript objects only support string keys.
 
 Now let's write the handlers for `Size` and `Rect`:
 
@@ -159,7 +159,7 @@ var RectHandler = transit.makeWriteHandler({
 });
 ```
 
-That's it, we can write out `Rect` instances!
+That's it, we can now write out `Rect` instances!
 
 ```js
 var vwriter = transit.writer("json-verbose", {
