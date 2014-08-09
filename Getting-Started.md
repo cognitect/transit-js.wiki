@@ -66,7 +66,7 @@ This will return the string `'{"foo":"bar"}'`.
 ### Writing Custom Values
 
 Being able to easily write out graphs of JavaScript objects is one the
-big benefits of Transit. Transit will recursively encode graphs of
+big benefits of transit-js. transit-js will recursively encode graphs of
 objects and Transit ground values like integers and dates need no
 special treatment.
 
