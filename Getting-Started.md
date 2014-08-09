@@ -108,7 +108,7 @@ types always become tagged values on the wire and the handler methods
 specify how your instance will become a Transit tagged
 value. Write handlers must supply at least two of the three methods: `tag`,
 `rep`, and `stringRep`. Each handler method recieve the instance `v` as
-the first argument, and the handle `h` as the second argument.
+the first argument, and the handler `h` itself as the second argument.
 
 `tag` should be a function that will take the instance and return a
 string based tag. You can of course use the instance argument `v` to
