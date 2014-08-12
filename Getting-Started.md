@@ -272,8 +272,8 @@ var rdr = transit.reader("json", {
 ### Customizing Map & Array encoding
 
 It's also possible to encode values as Transit maps and arrays. We can
-easily write out immutable-js `Map` and `Vector` as Transit maps and 
-arrays respectively:
+easily write out immutable-js `Map` and `Vector` instances as Transit
+maps and arrays respectively:
 
 ```js
 var VectorHandler = transit.makeWriteHandler({
@@ -296,8 +296,8 @@ var wrtr = transit.writer("json-verbose", {
 });
 ```
 
-The `"array"` and `"map"` tags are treated specially. Notice that for
-the `rep` handlers we can just return the instance. This is because
+The `"array"` and `"map"` tags are treated specially. Notice that the
+`rep` handlers can just return the instance. This is because
 immutable-js collections implement `forEach`. Without a `forEach`
-implentation transit-js cannot traverse your custom map/array-like
-collections to recursive encode their contents.
+implementation transit-js cannot traverse your custom map/array-like
+collections and recursively encode their contents.
