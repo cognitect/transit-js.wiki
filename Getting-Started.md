@@ -15,9 +15,10 @@ var anArray = reader.read("[1,2,3]");
 ```
 
 Most JSON values will read as you expect but remember that the map
-encoding returns ES6-like Maps not JavaScript objects. The primary
-difference with ES6 Maps is that lookup is based on value not
-reference:
+encoding returns
+[ES6-like Maps](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+not JavaScript objects. The primary difference with ES6 Maps is that
+lookup is based on value not reference:
 
 ```js
 var aMap = reader.read('{"foo":"bar"}');
@@ -140,7 +141,7 @@ vwriter.write(new Point(1.5,2.5));
 
 This will return `'{"~#point:[1.5,2.5]"}'`. Notice that we had to
 pass the handlers as a `transit.map`. This is because
-that JavaScript objects cannot support constructors as keys.
+JavaScript objects only support string keys.
 
 Now let's write the handlers for `Size` and `Rect`:
 
@@ -158,7 +159,7 @@ var RectHandler = transit.makeWriteHandler({
 });
 ```
 
-That's it, we can write out `Rect` instances!
+That's it, we can now write out `Rect` instances!
 
 ```js
 var vwriter = transit.writer("json-verbose", {
@@ -192,7 +193,8 @@ var reader = transit.reader("json", {
 
 Reading is considerably simpler. When a tagged value is encountered the
 corresponding handler is invoked with the representaiton that was
-written on the wire - in our case we just used arrays.
+written on the wire - in our case we just used arrays (we could
+have used maps).
 
 Notice that the `Rect` handler doesn't need to instantiate `Point` or
 `Size`. Again transit-js is recursive and these will have already
@@ -232,6 +234,9 @@ var writer = transit.writer("json", {
 Instances are now completely in control of the `tag` string and the
 `rep` value - implementations can be shared in whatever way best
 fits your application. 
+
+On the read side because read handlers are generally very simple it's
+easy to dynamically generate the reader `handlers` option.
 
 ### Customizing Map & Array decoding
 
