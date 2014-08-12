@@ -247,10 +247,9 @@ must supply at a minimum three methods: `init`, `add`, and `finalize`. Builders
 may also supply an optional `fromArray` parameter in the case that efficient
 construction is possible from an array representation.
 
-In the following example we should how we can construct a reader that
-returns [immutable-js](https://github.com/facebook/immutable-js)'s
-`Map` and `Vector` instances instead of transit-js maps and JavaScript
-arrays:
+In the following example we construct a reader that returns
+[immutable-js](https://github.com/facebook/immutable-js)'s `Map` and
+`Vector` instances instead of transit-js maps and JavaScript arrays:
 
 ```js
 var rdr = transit.reader("json", {
@@ -272,9 +271,9 @@ var rdr = transit.reader("json", {
 
 ### Customizing Map & Array encoding
 
-It's also possible to encode values as Transit maps and arrays. Again
-we use immutable-js to demonstrate that we can write out immutable-js
-`Map` and `Vector` instances this way:
+It's also possible to encode values as Transit maps and arrays. We can
+easily write out immutable-js `Map` and `Vector` as Transit maps and 
+arrays respectively:
 
 ```js
 var VectorHandler = transit.makeWriteHandler({
