@@ -254,17 +254,19 @@ arrays:
 
 ```js
 var rdr = transit.reader("json", {
-    arrayBuilder: {
-        init: function(node) { return Immutable.Vector().asMutable(); },
-        add: function(ret, val, node) { return ret.push(val); },
-        finalize: function(ret, node) { return ret.asImmutable(); },
-        fromArray: function(arr, node) { return Immutable.Vector.from(arr); }
-    },
-    mapBuilder: {
-        init: function(node) { return Immutable.Map().asMutable(); },
-        add: function(ret, key, val, node) { return ret.set(key, val);  },
-        finalize: function(ret, node) { return ret.asImmutable(); }
+  arrayBuilder: {
+    init: function(node) { return Immutable.Vector().asMutable(); },
+    add: function(ret, val, node) { return ret.push(val); },
+    finalize: function(ret, node) { return ret.asImmutable(); },
+    fromArray: function(arr, node) {
+      return Immutable.Vector.from(arr);
     }
+  },
+  mapBuilder: {
+    init: function(node) { return Immutable.Map().asMutable(); },
+    add: function(ret, key, val, node) { return ret.set(key, val);  },
+    finalize: function(ret, node) { return ret.asImmutable(); }
+  }
 });
 ```
 
@@ -276,22 +278,22 @@ we use immutable-js to demonstrate that we can write out immutable-js
 
 ```js
 var VectorHandler = transit.makeWriteHandler({
-    tag: function(v) { return "array"; },
-    rep: function(v) { return v; },
-    stringRep: function(v) { return null; }
+  tag: function(v) { return "array"; },
+  rep: function(v) { return v; },
+  stringRep: function(v) { return null; }
 });
 
 var MapHandler = transit.makeWriteHandler({
-    tag: function(v) { return "map"; },
-    rep: function(v) { return v; },
-    stringRep: function(v) { return null; }
+  tag: function(v) { return "map"; },
+  rep: function(v) { return v; },
+  stringRep: function(v) { return null; }
 });
 
 var wrtr = transit.writer("json-verbose", {
-   handlers: transit.map([
-       Immutable.Vector, VectorHandler,
-       Immutable.Map, MapHandler
-   ]) 
+  handlers: transit.map([
+    Immutable.Vector, VectorHandler,
+    Immutable.Map, MapHandler
+  ]) 
 });
 ```
 
