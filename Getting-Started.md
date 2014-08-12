@@ -264,7 +264,7 @@ var rdr = transit.reader("json", {
   },
   mapBuilder: {
     init: function(node) { return Immutable.Map().asMutable(); },
-    add: function(ret, key, val, node) { return ret.set(key, val);  },
+    add: function(ret, key, val, node) { return ret.set(key, val); },
     finalize: function(ret, node) { return ret.asImmutable(); }
   }
 });
