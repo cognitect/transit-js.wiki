@@ -232,3 +232,66 @@ var writer = transit.writer("json", {
 Instances are now completely in control of the `tag` string and the
 `rep` value - implementations can be shared in whatever way best
 fits your application. 
+
+### Customizing Map & Array decoding
+
+It is sometimes useful to be able to control the the decoding of Transit
+maps and arrays. For this purpose transit-js supplies two low-level
+options when constructing readers: `mapBuilder` and `arrayBuilder`. Builders
+must supply at a minimum three methods: `init`, `add`, and `finalize`. Builders
+may also supply an optional `fromArray` parameter in the case that efficient
+construction is possible from an array representation.
+
+In the following example we should how we can construct a reader that
+returns [immutable-js](https://github.com/facebook/immutable-js)'s
+`Map` and `Vector` instances instead of transit-js maps and JavaScript
+arrays:
+
+```js
+var rdr = transit.reader("json", {
+    arrayBuilder: {
+        init: function(node) { return Immutable.Vector().asMutable(); },
+        add: function(ret, val, node) { return ret.push(val); },
+        finalize: function(ret, node) { return ret.asImmutable(); },
+        fromArray: function(arr, node) { return Immutable.Vector.from(arr); }
+    },
+    mapBuilder: {
+        init: function(node) { return Immutable.Map().asMutable(); },
+        add: function(ret, key, val, node) { return ret.set(key, val);  },
+        finalize: function(ret, node) { return ret.asImmutable(); }
+    }
+});
+```
+
+### Customizing Map & Array encoding
+
+It's also possible to encode values as Transit maps and arrays. Again
+we use immutable-js to demonstrate that we can write out immutable-js
+`Map` and `Vector` instances this way:
+
+```js
+var VectorHandler = transit.makeWriteHandler({
+    tag: function(v) { return "array"; },
+    rep: function(v) { return v; },
+    stringRep: function(v) { return null; }
+});
+
+var MapHandler = transit.makeWriteHandler({
+    tag: function(v) { return "map"; },
+    rep: function(v) { return v; },
+    stringRep: function(v) { return null; }
+});
+
+var wrtr = transit.writer("json-verbose", {
+   handlers: transit.map([
+       Immutable.Vector, VectorHandler,
+       Immutable.Map, MapHandler
+   ]) 
+});
+```
+
+The `"array"` and `"map"` tags are treated specially. Notice that for
+the `rep` handlers we can just return the instance. This is because
+immutable-js collections implement `forEach`. Without a `forEach`
+implentation transit-js cannot traverse your custom map/array-like
+collections to recursive encode their contents.
