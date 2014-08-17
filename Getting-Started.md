@@ -200,7 +200,7 @@ Notice that the `Rect` handler doesn't need to instantiate `Point` or
 `Size`. Again transit-js is recursive and these will have already
 been instantiated for you.
 
-### Avoiding duplication
+### Avoiding Duplication
 
 In real applications you may find yourself with many different types
 that share most of their representation (possibly through prototypal
@@ -217,6 +217,7 @@ BaseClass.prototype.transitTag = "base";
 ```
 
 Now when you create your handler you can leverage inheritance:
+
 
 ```js
 var MyWriteHandler = transit.makeWriteHandler({
@@ -238,7 +239,7 @@ fits your application.
 On the read side because read handlers are generally very simple it's
 easy to dynamically generate the reader `handlers` option.
 
-### Customizing Map & Array decoding
+### Customizing Map & Array Decoding
 
 It is sometimes useful to be able to control the the decoding of Transit
 maps and arrays. For this purpose transit-js supplies two low-level
@@ -269,7 +270,7 @@ var rdr = transit.reader("json", {
 });
 ```
 
-### Customizing Map & Array encoding
+### Customizing Map & Array Encoding
 
 It's also possible to encode values as Transit maps and arrays. We can
 easily write out immutable-js `Map` and `Vector` instances as Transit
@@ -301,3 +302,17 @@ The `"array"` and `"map"` tags are treated specially. Notice that the
 immutable-js collections implement `forEach`. Without a `forEach`
 implementation transit-js cannot traverse your custom map/array-like
 collections and recursively encode their contents.
+
+### Default Write Handlers
+
+In some cases supplying `transitTag` may be undesirable or
+unsuitable. You can also supply a `default` write handler. This
+handler will always be invoked if no other handlers can be found:
+
+```js
+var w = transit.writer("json", {
+  "handlers": transit.map([
+     "default", DefaultHandler
+  ])
+});
+```
