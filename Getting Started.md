@@ -327,7 +327,7 @@ the correct handler for the value.
 
 Here is a complete Node.js example:
 
-```
+```js
 var vm   = require("vm"),
     ctxt = vm.createContext(),
     arr  = vm.runInContext("(function(){return [];})()", ctxt, "test");
