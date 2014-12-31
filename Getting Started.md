@@ -316,3 +316,31 @@ var w = transit.writer("json", {
   ])
 });
 ```
+
+### Foreign Values
+
+In some situations foreign JavaScript values from other JavaScript
+Contexts may leak into your program. However you still want to map
+these values to handlers you have in hand. As of `0.8.751` writers
+support a new option `handlerForForeign`. This function should return
+the correct handler for the value.
+
+Here is a complete Node.js example:
+
+```
+var vm   = require("vm"),
+    ctxt = vm.createContext(),
+    arr  = vm.runInContext("(function(){return [];})()", ctxt, "test");
+
+var w = transit.writer("json", {
+    handlerForForeign: function(x, handlers) {
+        if(Array.isArray(x)) {
+            return handlers.get(Array);
+        } else if(typeof x == "object") {
+            return handlers.get(Object);
+        }
+    }
+});
+
+w.write(arr); // "[]"
+```
