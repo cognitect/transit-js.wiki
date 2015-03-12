@@ -250,16 +250,16 @@ construction is possible from an array representation.
 
 In the following example we construct a reader that returns
 [immutable-js](https://github.com/facebook/immutable-js)'s `Map` and
-`Vector` instances instead of transit-js maps and JavaScript arrays:
+`List` instances instead of transit-js maps and JavaScript arrays:
 
 ```js
 var rdr = transit.reader("json", {
   arrayBuilder: {
-    init: function(node) { return Immutable.Vector().asMutable(); },
+    init: function(node) { return Immutable.List().asMutable(); },
     add: function(ret, val, node) { return ret.push(val); },
     finalize: function(ret, node) { return ret.asImmutable(); },
     fromArray: function(arr, node) {
-      return Immutable.Vector.from(arr);
+      return Immutable.List.from(arr);
     }
   },
   mapBuilder: {
@@ -273,11 +273,11 @@ var rdr = transit.reader("json", {
 ### Customizing Map & Array Encoding
 
 It's also possible to encode values as Transit maps and arrays. We can
-easily write out immutable-js `Map` and `Vector` instances as Transit
+easily write out immutable-js `Map` and `List` instances as Transit
 maps and arrays respectively:
 
 ```js
-var VectorHandler = transit.makeWriteHandler({
+var ListHandler = transit.makeWriteHandler({
   tag: function(v) { return "array"; },
   rep: function(v) { return v; },
   stringRep: function(v) { return null; }
@@ -291,7 +291,7 @@ var MapHandler = transit.makeWriteHandler({
 
 var wrtr = transit.writer("json-verbose", {
   handlers: transit.map([
-    Immutable.Vector, VectorHandler,
+    Immutable.List, ListHandler,
     Immutable.Map, MapHandler
   ]) 
 });
